@@ -246,11 +246,11 @@ Delta AUPRC for `drop_glucose`:
 - Drop glucose: large loss. On HUPA-UCM / ReplayBG, insulin+carbs alone are near no-skill. On simglucose they still reach ~0.48–0.52 (schedule signal).
 - Permutation and LOCO agree on insulin/carbs (unused and unnecessary). On HUPA/ReplayBG they also agree on glucose. On simglucose: permutation drop 0.61 vs LOCO drop 0.42 — the trained net is glued to glucose; a new net can recover some score from the meal schedule.
 
-![Post-hoc Delta AUPRC](../media/xai-posthoc-delta-auprc.png)
+![Post-hoc Delta AUPRC](/media/xai-posthoc-delta-auprc.png)
 
-![Permutation versus LOCO](../media/xai-loco-vs-permutation.png)
+![Permutation versus LOCO](/media/xai-loco-vs-permutation.png)
 
-![Time order versus channel identity](../media/xai-temporal-vs-magnitude.png)
+![Time order versus channel identity](/media/xai-temporal-vs-magnitude.png)
 
 
 ## 4. What this gives for XAI

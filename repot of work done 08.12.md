@@ -259,3 +259,10 @@ Delta AUPRC for `drop_glucose`:
 - Reliance (permutation) and necessity (LOCO) mostly agree: use glucose; do not need insulin/carbs. Simulator exception: reliance on glucose > uniqueness of glucose as signal.
 - Fair channel check: permutation / time shuffle. Zero-fill and large noise are sensitivity probes, not importance scores.
 - Practical: for this next-hour label, glucose-only matches the 3-channel model. That does not say insulin/meals are irrelevant physiologically — only that their logged columns add no ranking gain once CGM is in the window.
+
+  ## Plan to do
+
+Reuse xai pipeline; replace GroupKFold with time_split (80/20, drop patients with test tail < 24 windows).
+
+
+  

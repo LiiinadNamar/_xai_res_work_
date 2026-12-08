@@ -66,77 +66,19 @@ Delta AUPRC = variant − full model on the same patient fold. Negative means th
 | ReplayBG | Transformer | 5 | 8.08 | 0.05 |
 | ReplayBG | Transformer | mean ± std | **9.1 ± 2.4** | **0.07 ± 0.01** |
 
-### LOCO — train / infer, s per fold
+LOCO (retrain without a channel) — train / infer, s
+| Dataset	| Model |	full |	drop  insulin |	drop carbs |	glucose only	| drop glucose |
+|---|---|---|---|---|---|---|
+| simglucose |GRU| 	86.0 / 0.39	| 85.3 / 0.15 |	83.9 / 0.15 |	73.8 / 0.11 |	75.7 / 0.13 |
+| simglucose |Transformer	| 38.9 / 0.30 |	37.8 / 0.24	| 39.3 / 0.23	| 38.0 / 0.24	| 38.0 / 0.29 |
+| HUPA-UCM |GRU |	67.9 / 0.13	| 69.2 / 0.13 |	70.5 / 0.10 |	73.6 / 0.12	 |77.6 / 0.14 |
+| HUPA-UCM |Transformer | 	36.0 / 0.24 | 	34.7 / 0.26 |	34.8 / 0.37 |	34.5 / 0.19	| 32.7 / 0.25 |
+| ReplayBG |GRU	| 18.6 / 0.05	| 19.3 / 0.03	| 19.5 / 0.03	| 20.1 / 0.05 |	20.6 / 0.04 |
+| ReplayBG |Transformer	| 9.1 / 0.07 |	11.8 / 0.06 |	9.3 / 0.06 |	8.6 / 0.05 |	9.6 / 0.26 |
 
-**simglucose · GRU**
+infer_seconds is wall time for the whole test fold, not milliseconds per window.
 
-| Fold | full | drop insulin | drop carbs | glucose only | drop glucose |
-|---|---|---|---|---|---|
-| 1 | 108.35 / 1.29 | 62.66 / 0.11 | 95.05 / 0.16 | 57.66 / 0.11 | 77.80 / 0.15 |
-| 2 | 82.86 / 0.22 | 85.35 / 0.15 | 80.99 / 0.13 | 74.11 / 0.13 | 77.77 / 0.12 |
-| 3 | 76.50 / 0.16 | 113.58 / 0.19 | 77.83 / 0.18 | 74.36 / 0.08 | 71.37 / 0.15 |
-| 4 | 86.96 / 0.15 | 87.38 / 0.14 | 90.74 / 0.12 | 84.36 / 0.11 | 77.73 / 0.13 |
-| 5 | 75.36 / 0.15 | 77.49 / 0.15 | 74.64 / 0.14 | 78.39 / 0.09 | 73.82 / 0.11 |
-| mean | 86.0 / 0.39 | 85.3 / 0.15 | 83.9 / 0.15 | 73.8 / 0.11 | 75.7 / 0.13 |
-
-**simglucose · Transformer**
-
-| Fold | full | drop insulin | drop carbs | glucose only | drop glucose |
-|---|---|---|---|---|---|
-| 1 | 40.98 / 0.42 | 45.76 / 0.25 | 40.04 / 0.26 | 37.05 / 0.26 | 38.33 / 0.37 |
-| 2 | 32.97 / 0.28 | 36.27 / 0.23 | 37.34 / 0.25 | 35.25 / 0.34 | 36.87 / 0.36 |
-| 3 | 34.84 / 0.25 | 36.86 / 0.26 | 41.27 / 0.27 | 35.98 / 0.20 | 41.18 / 0.32 |
-| 4 | 47.45 / 0.25 | 36.05 / 0.22 | 39.90 / 0.20 | 41.11 / 0.20 | 36.05 / 0.18 |
-| 5 | 38.51 / 0.30 | 34.23 / 0.22 | 37.76 / 0.19 | 40.82 / 0.21 | 37.48 / 0.21 |
-| mean | 38.9 / 0.30 | 37.8 / 0.24 | 39.3 / 0.23 | 38.0 / 0.24 | 38.0 / 0.29 |
-
-**HUPA-UCM · GRU**
-
-| Fold | full | drop insulin | drop carbs | glucose only | drop glucose |
-|---|---|---|---|---|---|
-| 1 | 30.87 / 0.26 | 34.97 / 0.34 | 32.93 / 0.22 | 47.34 / 0.34 | 42.23 / 0.34 |
-| 2 | 72.18 / 0.08 | 76.66 / 0.10 | 80.80 / 0.07 | 74.80 / 0.11 | 83.60 / 0.11 |
-| 3 | 76.71 / 0.09 | 77.24 / 0.07 | 78.86 / 0.06 | 78.82 / 0.05 | 84.71 / 0.08 |
-| 4 | 78.32 / 0.15 | 77.18 / 0.06 | 78.57 / 0.08 | 79.45 / 0.06 | 89.41 / 0.10 |
-| 5 | 81.65 / 0.08 | 79.88 / 0.07 | 81.48 / 0.08 | 87.56 / 0.04 | 87.96 / 0.10 |
-| mean | 67.9 / 0.13 | 69.2 / 0.13 | 70.5 / 0.10 | 73.6 / 0.12 | 77.6 / 0.14 |
-
-**HUPA-UCM · Transformer**
-
-| Fold | full | drop insulin | drop carbs | glucose only | drop glucose |
-|---|---|---|---|---|---|
-| 1 | 21.63 / 0.63 | 18.73 / 0.77 | 18.90 / 1.27 | 22.14 / 0.52 | 19.26 / 0.58 |
-| 2 | 35.19 / 0.15 | 33.63 / 0.12 | 38.77 / 0.25 | 37.91 / 0.12 | 37.32 / 0.22 |
-| 3 | 36.91 / 0.12 | 39.99 / 0.19 | 36.54 / 0.13 | 39.57 / 0.10 | 34.69 / 0.11 |
-| 4 | 44.51 / 0.16 | 40.75 / 0.11 | 36.30 / 0.10 | 36.50 / 0.11 | 36.00 / 0.13 |
-| 5 | 41.79 / 0.13 | 40.26 / 0.10 | 43.64 / 0.11 | 36.54 / 0.11 | 36.25 / 0.20 |
-| mean | 36.0 / 0.24 | 34.7 / 0.26 | 34.8 / 0.37 | 34.5 / 0.19 | 32.7 / 0.25 |
-
-**ReplayBG · GRU**
-
-| Fold | full | drop insulin | drop carbs | glucose only | drop glucose |
-|---|---|---|---|---|---|
-| 1 | 21.57 / 0.06 | 19.21 / 0.04 | 20.37 / 0.04 | 16.97 / 0.02 | 17.71 / 0.04 |
-| 2 | 18.07 / 0.05 | 20.51 / 0.05 | 18.31 / 0.04 | 17.64 / 0.02 | 18.07 / 0.06 |
-| 3 | 15.81 / 0.05 | 17.74 / 0.03 | 17.15 / 0.03 | 20.38 / 0.02 | 16.47 / 0.03 |
-| 4 | 19.40 / 0.03 | 21.70 / 0.03 | 17.30 / 0.02 | 28.00 / 0.03 | 33.04 / 0.03 |
-| 5 | 18.25 / 0.05 | 17.40 / 0.03 | 24.19 / 0.04 | 17.28 / 0.16 | 17.49 / 0.03 |
-| mean | 18.6 / 0.05 | 19.3 / 0.03 | 19.5 / 0.03 | 20.1 / 0.05 | 20.6 / 0.04 |
-
-**ReplayBG · Transformer**
-
-| Fold | full | drop insulin | drop carbs | glucose only | drop glucose |
-|---|---|---|---|---|---|
-| 1 | 6.95 / 0.08 | 13.02 / 0.05 | 8.70 / 0.07 | 7.76 / 0.06 | 9.59 / 1.04 |
-| 2 | 12.98 / 0.06 | 17.96 / 0.05 | 8.29 / 0.06 | 9.12 / 0.05 | 9.18 / 0.05 |
-| 3 | 9.73 / 0.08 | 8.52 / 0.06 | 9.37 / 0.06 | 8.19 / 0.07 | 8.25 / 0.08 |
-| 4 | 7.67 / 0.07 | 10.49 / 0.08 | 7.82 / 0.06 | 9.65 / 0.05 | 13.23 / 0.06 |
-| 5 | 8.08 / 0.05 | 8.95 / 0.06 | 12.24 / 0.05 | 8.27 / 0.04 | 7.63 / 0.05 |
-| mean | 9.1 / 0.07 | 11.8 / 0.06 | 9.3 / 0.06 | 8.6 / 0.05 | 9.6 / 0.26 |
-
-`infer_seconds` = wall time for the whole test fold. No per-epoch or peak-memory numbers in the XAI CSVs.
-
-Post-hoc modifications (one channel at a time):
+# Post-hoc modifications (one channel at a time):
 
 | Method | What happens |
 |---|---|
@@ -146,7 +88,7 @@ Post-hoc modifications (one channel at a time):
 | `temporal_shuffle` | 12 steps reordered inside the window; sum/mean/min kept. |
 | `gaussian_noise` | Noise with that channel's training-set std added. |
 
-LOCO subsets (retrained from scratch on the same fold):
+# LOCO subsets (retrained from scratch on the same fold):
 
 | Subset | Channels kept | Removed |
 |---|---|---|

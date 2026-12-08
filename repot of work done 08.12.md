@@ -192,8 +192,6 @@ Delta AUPRC for `drop_glucose`:
 
 ![Permutation versus LOCO](/media/xai-loco-vs-permutation.png)
 
-![Time order versus channel identity](/media/xai-temporal-vs-magnitude.png)
-
 
 ## 4. What this gives for XAI
 

@@ -1,8 +1,8 @@
-# Channel importance on a chronological time split (short)
+# Channel importance on a chronological time split
 
-Same channel study as `docs/xai-channel-results.md`, on the per-patient time split from `glucose-demo.ipynb` instead of `GroupKFold(5)`. Notebook: `xai-channel-timesplit.ipynb`. Question: do insulin and carbohydrates start to matter once the network has seen the earlier days of the same person?
+Same channel study as xai-channel-results.md, on the per-patient time split from `glucose-demo.ipynb` instead of `GroupKFold(5)`. Notebook: `xai-channel-timesplit.ipynb`. Question: do insulin and carbohydrates start to matter once the network has seen the earlier days of the same person?
 
-Label: hypoglycaemia in the next hour (minimum glucose below 70 mg/dL). Window: past hour on a 5-minute grid (12 steps). Channels:
+Label: hypoglycaemia in the next hour. Window: past hour on a 5-minute grid (12 steps). Channels:
 
 | Index | Channel | What it is |
 |---|---|---|
